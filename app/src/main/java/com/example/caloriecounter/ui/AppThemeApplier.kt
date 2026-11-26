@@ -32,9 +32,11 @@ class AppThemeApplier(private val activity: AppCompatActivity) {
         val navItemColor = if (isDarkTheme) Color.parseColor("#D1D5DB") else Color.parseColor("#697586")
         val selectedNavItemColor = if (isDarkTheme) Color.parseColor("#6EE7B7") else Color.parseColor("#1E654C")
 
-        activity.window.statusBarColor = backgroundColor
+        activity.window.statusBarColor = Color.TRANSPARENT
+        activity.window.navigationBarColor = Color.TRANSPARENT
         WindowCompat.getInsetsController(activity.window, activity.window.decorView).apply {
             isAppearanceLightStatusBars = !isDarkTheme
+            isAppearanceLightNavigationBars = !isDarkTheme
         }
 
         activity.findViewById<LinearLayout>(R.id.rootLayout).setBackgroundColor(backgroundColor)

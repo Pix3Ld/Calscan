@@ -28,6 +28,7 @@ import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.view.ViewCompat
+import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import com.google.android.material.bottomnavigation.BottomNavigationView
@@ -306,17 +307,34 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         dailyLimit = appSettings.dailyLimit()
         isDarkTheme = appSettings.isDarkThemeEnabled()
+        requestedOrientation = android.content.pm.ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
         setContentView(R.layout.activity_main)
 
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.rootLayout)) { view, insets ->
-            val statusBarInsets = insets.getInsets(WindowInsetsCompat.Type.statusBars())
-            view.setPadding(0, statusBarInsets.top, 0, 0)
-            insets
-        }
+        WindowCompat.setDecorFitsSystemWindows(window, false)
 
         rootLayout = findViewById(R.id.rootLayout)
         titleText = findViewById(R.id.titleText)
         bottomNav = findViewById(R.id.bottomNavigation)
+
+        ViewCompat.setOnApplyWindowInsetsListener(rootLayout) { _, insets ->
+            val statusBarInsets = insets.getInsets(WindowInsetsCompat.Type.statusBars())
+            val navBarInsets = insets.getInsets(WindowInsetsCompat.Type.navigationBars())
+
+            rootLayout.setPadding(0, statusBarInsets.top, 0, 0)
+
+            val baseBottomNavHeight = viewFactory.dpValue(56)
+            bottomNav.layoutParams = bottomNav.layoutParams.apply {
+                height = baseBottomNavHeight + navBarInsets.bottom
+            }
+            bottomNav.setPadding(
+                viewFactory.dpValue(4),
+                viewFactory.dpValue(12),
+                viewFactory.dpValue(4),
+                navBarInsets.bottom
+            )
+
+            insets
+        }
 
         pageContainer = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
