@@ -31,7 +31,8 @@ class SettingsPageRenderer(
         smartCaloriesEnabled: Boolean,
         onRemindersClick: () -> Unit,
         onDailyLimitClick: () -> Unit,
-        onProfileClick: () -> Unit
+        onProfileClick: () -> Unit,
+        onLicensesClick: () -> Unit
     ): TextView {
         container.addView(settingsOptionRow(
             activity.getString(R.string.settings_profile_title),
@@ -44,6 +45,11 @@ class SettingsPageRenderer(
                 )
             ),
             onClick = onProfileClick
+        ))
+        container.addView(settingsOptionRow(
+            activity.getString(R.string.external_licenses_title),
+            activity.getString(R.string.external_licenses_summary),
+            onClick = onLicensesClick
         ))
 
         val settings = reminderSettingsStore.load()

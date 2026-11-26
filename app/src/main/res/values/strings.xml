@@ -75,6 +75,15 @@
     <string name="settings_daily_limit">Limit dzienny</string>
     <string name="settings_daily_limit_summary">%1$d kcal dziennie</string>
     <string name="settings_profile_title">Masa ciała i profil</string>
+    <string name="external_licenses_title">Licencje zewnętrzne</string>
+    <string name="external_licenses_summary">Informacje o licencjach aplikacji i użytych bibliotek</string>
+    <string name="external_licenses_scope">Poniżej wymieniono bezpośrednio zadeklarowane zależności. Lista zależności przechodnich nie została jeszcze zweryfikowana na podstawie finalnego APK.</string>
+    <string name="external_licenses_apache_components">Apache License 2.0\nProjekt aplikacji oraz AndroidX, Material Components, Room, WorkManager, osmdroid i LiteRT-LM.</string>
+    <string name="external_licenses_epl_components">Eclipse Public License 1.0\nJUnit 4 (zależność testowa).</string>
+    <string name="external_licenses_json_component">JSON License\nJSON-java (zależność testowa).</string>
+    <string name="external_licenses_osm_component">OpenStreetMap\nDane mapowe © OpenStreetMap contributors.</string>
+    <string name="external_licenses_open_link">Otwórz tekst licencji</string>
+    <string name="external_link_unavailable">Nie można otworzyć linku. Sprawdź, czy urządzenie ma przeglądarkę.</string>
     <string name="settings_profile_summary">%1$.1f kg · %2$s</string>
     <string name="settings_profile_smart">Limit inteligentny</string>
     <string name="settings_profile_manual">Limit ręczny</string>
@@ -126,6 +135,7 @@
     <string name="activity_notification_progress">%1$.2f km · %2$d kroków</string>
     <string name="activity_notification_channel">Śledzenie aktywności</string>
     <string name="map_attribution">© OpenStreetMap contributors</string>
+    <string name="map_attribution_content_description">Informacja o prawach autorskich OpenStreetMap. Otwórz szczegóły licencji.</string>
     <string name="activity_type_walk_short">Spacer</string>
     <string name="activity_type_run_short">Bieg</string>
     <string name="activity_history_date">%1$s · %2$s</string>

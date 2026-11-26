@@ -50,6 +50,7 @@ class MainPageNavigator(
             Page.ACTIVITY -> activity.getString(R.string.title_activity)
             Page.ACTIVITY_DETAILS -> activity.getString(R.string.title_activity_details)
             Page.SETTINGS -> activity.getString(R.string.title_settings)
+            Page.EXTERNAL_LICENSES -> activity.getString(R.string.external_licenses_title)
             Page.REMINDER_SETTINGS -> activity.getString(R.string.settings_reminders_title)
             Page.LIMIT_SETTINGS -> activity.getString(R.string.settings_daily_limit)
             Page.PROFILE_SETTINGS -> activity.getString(R.string.settings_profile_title)

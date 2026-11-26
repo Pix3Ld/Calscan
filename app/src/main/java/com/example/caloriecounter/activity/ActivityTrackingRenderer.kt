@@ -15,6 +15,7 @@ import androidx.appcompat.app.AppCompatActivity
 import com.example.caloriecounter.BuildConfig
 import com.example.caloriecounter.R
 import com.example.caloriecounter.data.ActivitySessionEntity
+import com.example.caloriecounter.ui.openExternalLink
 import com.google.android.material.button.MaterialButton
 import org.json.JSONArray
 import org.osmdroid.config.Configuration
@@ -458,9 +459,9 @@ class ActivityTrackingRenderer(
             addView(map)
             addView(TextView(activity).apply {
                 text = activity.getString(R.string.map_attribution)
-                textSize = 10f
-                setTextColor(if (isDarkTheme()) Color.parseColor("#F3F4F6") else Color.parseColor("#1C2430"))
-                setPadding(6.dp(), 3.dp(), 6.dp(), 3.dp())
+                textSize = 12f
+                setTextColor(if (isDarkTheme()) Color.parseColor("#93C5FD") else Color.parseColor("#1D4ED8"))
+                setPadding(8.dp(), 5.dp(), 8.dp(), 5.dp())
                 background = GradientDrawable().apply {
                     cornerRadius = 4.dp().toFloat()
                     setColor(
@@ -468,8 +469,12 @@ class ActivityTrackingRenderer(
                         else Color.argb(220, 255, 255, 255)
                     )
                 }
-                isClickable = false
-                isFocusable = false
+                contentDescription = activity.getString(R.string.map_attribution_content_description)
+                isClickable = true
+                isFocusable = true
+                setOnClickListener {
+                    openExternalLink(activity, "https://www.openstreetmap.org/copyright")
+                }
             }, FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT,

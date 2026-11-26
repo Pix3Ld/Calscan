@@ -18,11 +18,15 @@ import com.example.caloriecounter.reminders.MealReminderController
 import com.example.caloriecounter.settings.CalorieProfile
 import com.example.caloriecounter.settings.CalorieProfileSettingsController
 import com.example.caloriecounter.settings.DailyLimitSettingsController
+import com.example.caloriecounter.settings.ExternalLicensesRenderer
 import com.example.caloriecounter.settings.SettingsPageRenderer
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.textfield.TextInputLayout
 
-enum class Page { HOME, SCAN, HISTORY, ACTIVITY, ACTIVITY_DETAILS, SETTINGS, REMINDER_SETTINGS, LIMIT_SETTINGS, PROFILE_SETTINGS, DETAILS }
+enum class Page {
+    HOME, SCAN, HISTORY, ACTIVITY, ACTIVITY_DETAILS, SETTINGS, EXTERNAL_LICENSES,
+    REMINDER_SETTINGS, LIMIT_SETTINGS, PROFILE_SETTINGS, DETAILS
+}
 
 /**
  * Tworzy zawartość ekranów głównych i deleguje wyspecjalizowane sekcje do rendererów.
@@ -34,6 +38,7 @@ class MainPageRenderer(
     private val historyRenderer: MealHistoryRenderer,
     private val activityTrackingRenderer: ActivityTrackingRenderer,
     private val settingsRenderer: SettingsPageRenderer,
+    private val externalLicensesRenderer: ExternalLicensesRenderer,
     private val profileSettingsController: CalorieProfileSettingsController,
     private val reminderController: MealReminderController,
     private val dailyLimitController: DailyLimitSettingsController,
@@ -71,9 +76,11 @@ class MainPageRenderer(
                     smartCaloriesEnabled = smartCaloriesEnabled,
                     onRemindersClick = { openSettingsDetail(Page.REMINDER_SETTINGS) },
                     onDailyLimitClick = { openSettingsDetail(Page.LIMIT_SETTINGS) },
-                    onProfileClick = { openSettingsDetail(Page.PROFILE_SETTINGS) }
+                    onProfileClick = { openSettingsDetail(Page.PROFILE_SETTINGS) },
+                    onLicensesClick = { openSettingsDetail(Page.EXTERNAL_LICENSES) }
                 )
             )
+            Page.EXTERNAL_LICENSES -> externalLicensesRenderer.render(pageContainer, onBack)
             Page.REMINDER_SETTINGS -> buildReminderSettingsPage()
             Page.LIMIT_SETTINGS -> buildDailyLimitPage(dailyLimit, smartCaloriesEnabled)
             Page.PROFILE_SETTINGS -> buildProfileSettingsPage(profile, smartCaloriesEnabled)

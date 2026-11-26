@@ -42,6 +42,7 @@ import com.example.caloriecounter.history.PhotoDetailsRenderer
 import com.example.caloriecounter.reminders.MealReminderController
 import com.example.caloriecounter.reminders.MealReminderSettingsStore
 import com.example.caloriecounter.settings.DailyLimitSettingsController
+import com.example.caloriecounter.settings.ExternalLicensesRenderer
 import com.example.caloriecounter.settings.AppSettingsStore
 import com.example.caloriecounter.settings.CalorieProfile
 import com.example.caloriecounter.settings.CalorieProfileSettingsController
@@ -151,6 +152,13 @@ class MainActivity : AppCompatActivity() {
             pageText = viewFactory::pageText
         )
     }
+    private val externalLicensesRenderer by lazy {
+        ExternalLicensesRenderer(
+            activity = this,
+            pageText = viewFactory::pageText,
+            styledButton = viewFactory::styledButton
+        )
+    }
     private val calorieProfileSettingsController by lazy {
         CalorieProfileSettingsController(
             activity = this,
@@ -235,6 +243,7 @@ class MainActivity : AppCompatActivity() {
             historyRenderer = historyRenderer,
             activityTrackingRenderer = activityTrackingRenderer,
             settingsRenderer = settingsPageRenderer,
+            externalLicensesRenderer = externalLicensesRenderer,
             profileSettingsController = calorieProfileSettingsController,
             reminderController = reminderController,
             dailyLimitController = dailyLimitController,
